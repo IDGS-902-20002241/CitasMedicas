@@ -1,0 +1,28 @@
+| Comando                                                      | Descripción                                                                                           |
+| ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `python -m venv env`                                         | Crea un entorno virtual llamado `env` para instalar librerías solo dentro del proyecto.               |
+=================================================================================================================================================================
+| `env\Scripts\activate`                                       | Activa el entorno virtual en Windows usando CMD o Git Bash.                                           |
+=================================================================================================================================================================
+| `.\env\Scripts\Activate.ps1`                                 | Activa el entorno virtual en PowerShell.                                                              |
+=================================================================================================================================================================
+| `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` | Permite activar el entorno virtual si PowerShell bloquea la ejecución de scripts.                     |
+=================================================================================================================================================================
+| `python -m pip install --upgrade pip`                        | Actualiza `pip`, que es el gestor de paquetes de Python.                                              |
+=================================================================================================================================================================
+| `pip install pandas numpy matplotlib seaborn plotly`         | Instala las librerías necesarias para la práctica de visualización de datos.                          |
+=================================================================================================================================================================
+| `pip install pipreqs`                                        | Instala la herramienta `pipreqs`, que sirve para generar el archivo `requirements.txt`.               |
+=================================================================================================================================================================
+| `pipreqs .`                                                  | Crea el archivo `requirements.txt` revisando las librerías usadas en los archivos `.py` del proyecto. |
+=================================================================================================================================================================
+| `pipreqs . --force`                                          | Sobrescribe el archivo `requirements.txt` si ya existe.                                               |
+=================================================================================================================================================================
+| `pipreqs . --mode compat --force`                            | Genera `requirements.txt` con versiones compatibles de las librerías.                                 |
+=================================================================================================================================================================
+| `pip freeze > requirements.txt`                              | Genera un archivo `requirements.txt` con todas las librerías instaladas en el entorno virtual.        |
+=================================================================================================================================================================
+| `pip install -r requirements.txt`                            | Instala todas las librerías listadas dentro del archivo `requirements.txt`.                           |
+=================================================================================================================================================================
+| `python practica_visualizacion.py`                           | Ejecuta el archivo Python de la práctica.                                                             |
+=================================================================================================================================================================

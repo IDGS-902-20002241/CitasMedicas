@@ -1,0 +1,710 @@
+GUÍA PRÁCTICA DE COMANDOS GIT
+Autor: Octavio Martínez González
+Uso recomendado: PowerShell y terminal de Visual Studio Code
+
+IMPORTANTE
+==========
+- Ejecuta los comandos dentro de la carpeta raíz del proyecto.
+- Reemplaza los textos entre < > con tus propios datos.
+- No escribas literalmente los símbolos < >.
+- Los comandos marcados como PELIGRO pueden eliminar cambios o modificar el historial.
+
+
+1. COMPROBAR GIT Y LA CARPETA ACTUAL
+====================================
+
+Ver la versión instalada de Git:
+
+git --version
+
+Mostrar la carpeta actual en PowerShell:
+
+Get-Location
+
+Mostrar archivos y carpetas, incluida la carpeta oculta .git:
+
+Get-ChildItem -Force
+
+Entrar a la carpeta del proyecto:
+
+cd "C:\ruta\completa\del\proyecto"
+
+Comprobar si la carpeta pertenece a un repositorio:
+
+git status
+
+Mostrar la raíz del repositorio actual:
+
+git rev-parse --show-toplevel
+
+Si aparece "not a git repository" o "not in a git directory", abre la carpeta
+correcta o inicializa Git con el comando git init.
+
+
+2. CONFIGURAR NOMBRE Y CORREO
+=============================
+
+Configuración global para todos los proyectos del usuario:
+
+git config --global user.name "Octavio Martínez González"
+git config --global user.email "tu_correo@example.com"
+
+Configuración únicamente para el proyecto actual:
+
+git config user.name "Octavio Martínez González"
+git config user.email "tu_correo@example.com"
+
+Consultar la configuración efectiva:
+
+git config user.name
+git config user.email
+
+Consultar la configuración global:
+
+git config --global user.name
+git config --global user.email
+
+Mostrar toda la configuración y el archivo de donde proviene cada valor:
+
+git config --list --show-origin
+
+Establecer main como nombre predeterminado de la rama inicial:
+
+git config --global init.defaultBranch main
+
+Eliminar el correo configurado solamente en el proyecto actual:
+
+git config --unset user.email
+
+Eliminar el correo global:
+
+git config --global --unset user.email
+
+
+3. CREAR, ABRIR O DESCARGAR UN REPOSITORIO
+==========================================
+
+Inicializar Git en la carpeta actual:
+
+git init
+
+Cambiar el nombre de la rama actual a main:
+
+git branch -M main
+
+Clonar un repositorio existente:
+
+git clone https://github.com/<usuario>/<repositorio>.git
+
+Clonar y asignar otro nombre a la carpeta local:
+
+git clone https://github.com/<usuario>/<repositorio>.git <nombre-carpeta>
+
+Entrar al repositorio clonado:
+
+cd "<nombre-carpeta>"
+
+
+4. CONSULTAR EL ESTADO DEL PROYECTO
+===================================
+
+Mostrar archivos modificados, nuevos y preparados:
+
+git status
+
+Mostrar el estado resumido:
+
+git status --short
+
+Mostrar las ramas locales:
+
+git branch
+
+Mostrar ramas locales y remotas:
+
+git branch -a
+
+Mostrar el historial resumido:
+
+git log --oneline
+
+Mostrar el historial como gráfico:
+
+git log --oneline --graph --decorate --all
+
+
+5. PREPARAR ARCHIVOS Y CREAR COMMITS
+====================================
+
+Preparar un archivo específico:
+
+git add <archivo>
+
+Ejemplo:
+
+git add README.md
+
+Preparar todos los cambios de la carpeta actual:
+
+git add .
+
+Preparar cambios de archivos ya rastreados, sin incluir archivos nuevos:
+
+git add -u
+
+Quitar un archivo del área de preparación sin borrar sus cambios:
+
+git restore --staged <archivo>
+
+Crear un commit:
+
+git commit -m "Descripción clara del cambio"
+
+Preparar archivos rastreados y crear el commit en un solo comando:
+
+git commit -am "Descripción del cambio"
+
+Nota: git commit -am no agrega archivos completamente nuevos.
+
+Modificar el mensaje del último commit:
+
+git commit --amend -m "Nuevo mensaje"
+
+Actualizar el autor del último commit usando el nombre y correo actuales:
+
+git commit --amend --reset-author --no-edit
+
+Agregar cambios al último commit sin modificar su mensaje:
+
+git add .
+git commit --amend --no-edit
+
+
+6. ARCHIVO .gitignore
+=====================
+
+El archivo .gitignore indica qué archivos no deben guardarse en Git.
+
+Ejemplo recomendado para un proyecto Python/Flask:
+
+__pycache__/
+*.pyc
+.env
+env/
+.venv/
+instance/
+
+Ejemplo adicional para Android Studio:
+
+.gradle/
+.idea/
+local.properties
+build/
+*/build/
+*.iml
+
+Comprobar por qué un archivo está siendo ignorado:
+
+git check-ignore -v <archivo>
+
+Si un archivo ya estaba rastreado antes de agregarlo a .gitignore:
+
+git rm --cached <archivo>
+
+Para quitar del seguimiento una carpeta sin borrarla de la computadora:
+
+git rm -r --cached <carpeta>
+
+
+7. TRABAJAR CON REPOSITORIOS REMOTOS
+====================================
+
+Mostrar los repositorios remotos:
+
+git remote -v
+
+Agregar un remoto llamado origin:
+
+git remote add origin https://github.com/<usuario>/<repositorio>.git
+
+Cambiar la URL del remoto origin:
+
+git remote set-url origin https://github.com/<usuario>/<repositorio>.git
+
+Mostrar información del remoto origin:
+
+git remote show origin
+
+Eliminar la relación con el remoto origin:
+
+git remote remove origin
+
+
+8. SUBIR CAMBIOS
+================
+
+Primera subida de la rama main:
+
+git push -u origin main
+
+Subidas posteriores:
+
+git push
+
+Subir una rama específica:
+
+git push -u origin <nombre-rama>
+
+Subir todas las ramas:
+
+git push --all origin
+
+Subir etiquetas:
+
+git push --tags
+
+Modificar un commit que ya se subió y actualizar el remoto:
+
+git push --force-with-lease
+
+ADVERTENCIA: --force-with-lease modifica el historial remoto. Úsalo solamente
+si comprendes el efecto y ninguna otra persona depende de los commits reemplazados.
+
+
+9. DESCARGAR Y SINCRONIZAR CAMBIOS
+==================================
+
+Descargar e integrar cambios de la rama configurada:
+
+git pull
+
+Descargar e integrar main desde origin:
+
+git pull origin main
+
+Descargar información remota sin modificar los archivos locales:
+
+git fetch
+
+Descargar información de todos los remotos y eliminar referencias obsoletas:
+
+git fetch --all --prune
+
+Actualizar con rebase para mantener un historial lineal:
+
+git pull --rebase origin main
+
+Cancelar un rebase en conflicto:
+
+git rebase --abort
+
+Continuar un rebase después de resolver conflictos:
+
+git add .
+git rebase --continue
+
+
+10. RAMAS
+=========
+
+Crear una rama:
+
+git branch <nombre-rama>
+
+Cambiar a una rama:
+
+git switch <nombre-rama>
+
+Crear una rama y cambiarse a ella:
+
+git switch -c <nombre-rama>
+
+Forma clásica equivalente:
+
+git checkout -b <nombre-rama>
+
+Combinar una rama con la rama actual:
+
+git merge <nombre-rama>
+
+Cancelar una combinación con conflictos:
+
+git merge --abort
+
+Eliminar una rama local que ya fue combinada:
+
+git branch -d <nombre-rama>
+
+Eliminar forzosamente una rama local:
+
+git branch -D <nombre-rama>
+
+ADVERTENCIA: -D puede eliminar commits que no se hayan combinado.
+
+Eliminar una rama remota:
+
+git push origin --delete <nombre-rama>
+
+Cambiar el nombre de la rama actual:
+
+git branch -m <nuevo-nombre>
+
+
+11. VER CAMBIOS E HISTORIAL
+===========================
+
+Mostrar cambios que todavía no están preparados:
+
+git diff
+
+Mostrar cambios preparados para el siguiente commit:
+
+git diff --staged
+
+Mostrar los cambios de un archivo:
+
+git diff -- <archivo>
+
+Mostrar información del último commit:
+
+git show
+
+Mostrar un commit específico:
+
+git show <id-commit>
+
+Mostrar qué persona modificó cada línea de un archivo:
+
+git blame <archivo>
+
+Buscar commits por texto en el mensaje:
+
+git log --oneline --grep="texto"
+
+Mostrar el historial de un archivo:
+
+git log --follow -- <archivo>
+
+
+12. DESHACER CAMBIOS DE FORMA SEGURA
+====================================
+
+Descartar los cambios no preparados de un archivo:
+
+git restore <archivo>
+
+Descartar todos los cambios no preparados:
+
+git restore .
+
+ADVERTENCIA: los cambios descartados con git restore normalmente no se pueden recuperar.
+
+Quitar un archivo del área de preparación y conservar sus cambios:
+
+git restore --staged <archivo>
+
+Crear un nuevo commit que revierte un commit anterior:
+
+git revert <id-commit>
+
+Revertir el último commit sin modificar el historial existente:
+
+git revert HEAD
+
+Cancelar un revert con conflictos:
+
+git revert --abort
+
+
+13. RESTABLECER COMMITS
+=======================
+
+Eliminar el último commit y conservar sus cambios preparados:
+
+git reset --soft HEAD~1
+
+Eliminar el último commit y conservar sus cambios sin preparar:
+
+git reset HEAD~1
+
+PELIGRO: eliminar el último commit y también todos sus cambios:
+
+git reset --hard HEAD~1
+
+PELIGRO: dejar el proyecto exactamente igual que origin/main:
+
+git fetch origin
+git reset --hard origin/main
+
+No uses --hard si necesitas conservar cambios locales sin commit.
+
+
+14. GUARDAR CAMBIOS TEMPORALMENTE CON STASH
+============================================
+
+Guardar temporalmente cambios rastreados:
+
+git stash
+
+Guardar cambios, incluidos archivos nuevos:
+
+git stash push -u -m "Descripción temporal"
+
+Mostrar la lista de stashes:
+
+git stash list
+
+Recuperar el stash más reciente y eliminarlo de la lista:
+
+git stash pop
+
+Aplicar un stash sin eliminarlo de la lista:
+
+git stash apply "stash@{0}"
+
+Mostrar los cambios de un stash:
+
+git stash show -p "stash@{0}"
+
+Eliminar un stash específico:
+
+git stash drop "stash@{0}"
+
+PELIGRO: eliminar todos los stashes:
+
+git stash clear
+
+
+15. ETIQUETAS
+=============
+
+Mostrar etiquetas:
+
+git tag
+
+Crear una etiqueta sencilla:
+
+git tag v1.0.0
+
+Crear una etiqueta anotada:
+
+git tag -a v1.0.0 -m "Primera versión"
+
+Subir una etiqueta:
+
+git push origin v1.0.0
+
+Eliminar una etiqueta local:
+
+git tag -d v1.0.0
+
+Eliminar una etiqueta remota:
+
+git push origin --delete v1.0.0
+
+
+16. ELIMINAR O MOVER ARCHIVOS CON GIT
+=====================================
+
+Eliminar un archivo del proyecto y preparar el cambio:
+
+git rm <archivo>
+
+Eliminar una carpeta del proyecto y preparar el cambio:
+
+git rm -r <carpeta>
+
+Dejar el archivo en la computadora, pero quitarlo del seguimiento:
+
+git rm --cached <archivo>
+
+Mover o cambiar el nombre de un archivo:
+
+git mv <nombre-anterior> <nombre-nuevo>
+
+
+17. CONFLICTOS
+==============
+
+Mostrar los archivos con conflicto:
+
+git status
+
+Después de editar y resolver los marcadores del conflicto:
+
+git add <archivo-resuelto>
+
+Finalizar una combinación:
+
+git commit
+
+Cancelar la combinación:
+
+git merge --abort
+
+Conservar la versión de la rama actual durante un conflicto:
+
+git checkout --ours <archivo>
+
+Conservar la versión de la rama que se está combinando:
+
+git checkout --theirs <archivo>
+
+Después se debe preparar el archivo seleccionado:
+
+git add <archivo>
+
+
+18. SUBIR UN PROYECTO NUEVO A GITHUB
+====================================
+
+Ejecuta estos comandos dentro de la carpeta raíz del proyecto:
+
+git init
+git branch -M main
+git config user.name "Octavio Martínez González"
+git config user.email "tu_correo@example.com"
+git add .
+git commit -m "Primer commit"
+git remote add origin https://github.com/<usuario>/<repositorio>.git
+git push -u origin main
+
+Si GitHub rechaza la subida porque el repositorio remoto ya contiene un README:
+
+git pull --rebase origin main
+git push -u origin main
+
+
+19. FLUJO DE TRABAJO DIARIO
+===========================
+
+Consultar cambios:
+
+git status
+
+Descargar cambios remotos:
+
+git pull --rebase
+
+Preparar cambios:
+
+git add .
+
+Crear commit:
+
+git commit -m "Describe el cambio realizado"
+
+Subir cambios:
+
+git push
+
+
+20. CORREGIR EL CORREO DE UN COMMIT
+===================================
+
+Configurar el correo correcto en el proyecto:
+
+git config user.name "Octavio Martínez González"
+git config user.email "tu_correo@example.com"
+
+Corregir el autor del último commit sin cambiar el mensaje:
+
+git commit --amend --reset-author --no-edit
+
+Si todavía no se había subido:
+
+git push
+
+Si el commit anterior ya estaba en GitHub:
+
+git push --force-with-lease
+
+ADVERTENCIA: corregir el autor de varios commits antiguos requiere reescribir el
+historial. Haz una copia de seguridad y coordina el cambio si otras personas trabajan
+en el mismo repositorio.
+
+
+21. DIAGNÓSTICO DE ERRORES COMUNES
+==================================
+
+ERROR: not a git repository / not in a git directory
+
+Get-Location
+Get-ChildItem -Force
+cd "C:\ruta\correcta\del\proyecto"
+git status
+
+Si es un proyecto nuevo y no existe .git:
+
+git init
+
+
+ERROR: remote origin already exists
+
+git remote -v
+git remote set-url origin https://github.com/<usuario>/<repositorio>.git
+
+
+ERROR: src refspec main does not match any
+
+Normalmente todavía no existe un commit:
+
+git add .
+git commit -m "Primer commit"
+git branch -M main
+git push -u origin main
+
+
+ERROR: rejected, non-fast-forward
+
+git pull --rebase origin main
+git push
+
+
+ERROR: Author identity unknown
+
+git config --global user.name "Octavio Martínez González"
+git config --global user.email "tu_correo@example.com"
+
+
+ERROR: archivo .env agregado accidentalmente
+
+Agrega .env al archivo .gitignore y ejecuta:
+
+git rm --cached .env
+git add .gitignore
+git commit -m "Excluir archivo de configuración"
+
+Si el archivo contenía contraseñas y ya fue publicado, cambia inmediatamente esas
+contraseñas. Quitarlo en un commit nuevo no lo elimina de commits anteriores.
+
+
+22. AYUDA INCORPORADA DE GIT
+============================
+
+Mostrar la ayuda general:
+
+git help
+
+Mostrar todos los comandos disponibles:
+
+git help -a
+
+Consultar la ayuda de un comando:
+
+git help <comando>
+
+Ejemplos:
+
+git help commit
+git help branch
+git help reset
+
+Mostrar una ayuda resumida en la terminal:
+
+git <comando> -h
+
+Ejemplos:
+
+git commit -h
+git push -h
